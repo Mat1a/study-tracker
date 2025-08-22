@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Correzione menu mobile */
+.tab-list-mobile {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .tab-list-mobile {
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+  }
+  
+  .tab-list-mobile button {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.75rem;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+  
+  .tab-list-mobile .lucide {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
